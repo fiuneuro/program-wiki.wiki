@@ -1,1 +1,1 @@
-Welcome to the department-wiki wiki!
+Welcome to the FIU cognitive neuroscience wiki!
