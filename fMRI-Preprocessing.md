@@ -4,15 +4,21 @@ Before analyzing fMRI data, you must preprocess it to remove artifacts and, gene
 
 Typical steps:
 - Slice timing correction
+  - For what data should we do this? Does it depend on experimental design and/or acquisition parameters?
+  - When in the pipeline should it be done?
 - Motion correction
+  - Which distance metric is best?
 - Nuisance signal extraction
-  - CSF/WM signal (e.g., aCompCor)
-  - DVARS
+  - Examples
+    - CSF/WM signal (e.g., aCompCor)
+    - DVARS
+  - Which nuisance regressors are best? Does regressor choice depend on experimental design and/or acquisition parameters?
 - Coregistration (linearly register functional data to a higher resolution structural image)
 - Segmentation
 - Normalization (linearly or nonlinearly warp subject-space data to some standard space)
 - Spatial smoothing
 - Highpass/Bandpass filtering
+  - Should we do this at the same time as modeling? Simult paper.
 - Modeling
   - Task timing information
   - Motion regressors
