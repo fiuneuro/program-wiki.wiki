@@ -46,3 +46,9 @@ Add the following lines:
 > Port 443
 
 ### 5. Now you should be able to use git on the HPC.
+
+# Git Tutorials
+Here are some great GIT tutorials:  
+- [NYUCCL](http://nyuccl.org/pages/gittutorial/)  
+- [FPerez](http://nbviewer.ipython.org/github/fperez/reprosw/blob/master/Version%20Control.ipynb)
+- [Codecademy](https://www.codecademy.com/learn) (interactive)
