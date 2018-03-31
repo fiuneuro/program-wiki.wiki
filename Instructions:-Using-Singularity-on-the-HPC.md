@@ -50,5 +50,5 @@ Moreover, because the majority of these pipelines have been developed by methodo
 ## Instructions for using your Singularity images on the FIU HPC
 1. **Copy your data to `/scratch`.** Your Singularity image can only access `/scratch` and _your_ home directory.
 2. **Write a sub file for your job.**
-    - An [example sub file](https://github.com/FIU-Neuro/department-wiki/blob/master/example-job-files/example-bids-app.sub) for a processing data with a BIDS App.
+    - An [example sub file](https://github.com/FIU-Neuro/department-wiki/blob/master/example-job-files/example-bids-app.sub) for processing data with a BIDS App.
     - An example sub file for using a Singularity image as an environment. **Not yet figured out, but more information available [here](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_kc_singularity.html).**
