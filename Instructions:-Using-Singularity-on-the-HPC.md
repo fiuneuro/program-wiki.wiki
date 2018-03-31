@@ -52,3 +52,4 @@ Moreover, because the majority of these pipelines have been developed by methodo
 2. **Write a sub file for your job.**
     - An [example sub file](https://github.com/FIU-Neuro/department-wiki/blob/master/example-job-files/example-bids-app.sub) for processing data with a BIDS App.
     - An example sub file for using a Singularity image as an environment. **Not yet figured out, but more information available [here](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_kc_singularity.html).**
+3. **Submit said job.** E.g., `bsub<job_file.sub`.
