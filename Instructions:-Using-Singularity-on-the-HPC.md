@@ -12,7 +12,7 @@ Moreover, because the majority of these pipelines have been developed by methodo
 # Instructions for building Singularity images for the FIU HPC
 1. **Install Docker on a local machine.** While Singularity images can be built without Docker, there are already several tools designed specifically to work with neuroimaging software in Docker images.
     - [Instructions for installing Docker.](https://docs.docker.com/install/)
-    - NOTE: Only one lab member needs to install Docker.
+    - NOTE: You only need to install Docker if you want to use an image that does not already exist on the HPC.
 2. **Build a Docker image for your workflow or environment of interest.** Pre-existing workflows (e.g., BIDS Apps), are often released on [Docker Hub](https://hub.docker.com). Alternatively, if all you have is a GitHub repository associated with the workflow containing a Dockerfile, you can build the Docker image from that. Finally, if you are interested in designing a Docker image with specific versions of different neuroimaging software packages, [Neurodocker](https://github.com/kaczmarj/neurodocker) makes that process very easy.
     - To build a Docker image for a BIDS App:
          - BIDS Apps are released on Docker Hub. You can locate the necessary repository by searching directly on Docker Hub, by following a link typically provided in the BIDS App's GitHub repository's README, or by following a link on the BIDS-Apps website.
@@ -28,6 +28,7 @@ Moreover, because the majority of these pipelines have been developed by methodo
                  --afni version=latest install_r=True install_python3=True > /Users/tsalo/afnir_docker/Dockerfile
              ```
              - This is just an example command. It uses the `v0.3.2` release of Neurodocker ([kaczmarj/neurodocker](https://hub.docker.com/r/kaczmarj/neurodocker/)) to build an image, which will use Centos 7 as its OS, with yum as its package installer, along with AFNI's latest version including R (and AFNI's R dependencies) and Python 3. Neurodocker's GitHub repository's README has more complete documentation.
+             - NOTE: You shouldn't need to download the Neurodocker image directly, because Docker should recognize whether you have it already and should download it automatically based on the name (`kaczmarj/neurodocker`) and tag (`v0.3.2`) if you don't.
          2. Next, build a Docker image using the Dockerfile.
             ```bash
             docker build /Users/tsalo/afnir_docker/ -t afnir:v0.0.1
