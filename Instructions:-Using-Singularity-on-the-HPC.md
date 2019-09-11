@@ -12,7 +12,7 @@ Moreover, because the majority of these pipelines have been developed by methodo
 # Instructions for building Singularity images for the FIU HPC
 1. SSH onto HPC login 1
 2. `module load singularity-3`
-3. `singularity build <image name> docker://<docker_user/org>/<container>:<version tag>`
+3. `singularity build [image name] docker://[docker_user|org]/[container]:[version tag]`
 
 # Instructions for using your Singularity images on the FIU HPC
 1. **Copy your data to `/scratch`.** Your Singularity image can only access `/scratch` and _your_ home directory.
