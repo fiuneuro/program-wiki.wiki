@@ -22,6 +22,7 @@ If c.GetAttrib("BioPac") = "Yes" Then
 End If
 ```
 5. When setting up the experiment, the Serial device must be added to the experiment itself. The port number is COM2, the baudrate is 115200. When this device is added, it is automatically named "Serial", which is why the commands above are all `Serial.WriteString`.
+6. For testing locally, keep the Serial device turned off. Before you take the task to the scanner, **turn the device on!**
 
 ## PsychoPy
 
