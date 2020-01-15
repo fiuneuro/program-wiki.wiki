@@ -2,16 +2,26 @@
 Instructions by Katherine Bottenhorn
 
 ## E-Prime 
-1. At the beginning of the experiment, in the inline script that sets up the output .txt:
+1. To start, we would recommend adding a prompt to the task startup menu toggling BioPac/scanner usage. This way, you can include if statements to prevent serial port calls when testing locally.
+2. At the beginning of the experiment, in the inline script that sets up the output .txt:
 ```
+If c.getAttrib("BioPac") = "Yes", Then
 Serial.WriteString "RR"
+End If
 ```
-2. Immediately after scanner trigger, in the same inline script that syncs the timing with the scanner timing:
+3. Immediately after scanner trigger, in the same inline script that syncs the timing with the scanner timing:
 ```
+If c.getAttrib("BioPac") = "Yes", Then
 Serial.WriteString "FF"
+End If
 ```
-3. After the task finishes: 
+4. After the task finishes: 
 ```
+If c.getAttrib("BioPac") = "Yes", Then
 Serial.WriteString "00"
+End If
 ```
-4. When setting up the experiment, the Serial device must be added to the experiment itself. The port number is COM2, the baudrate is 115200. When this device is added, it is automatically named "Serial", which is why the commands above are all `Serial.WriteString`.
+5. When setting up the experiment, the Serial device must be added to the experiment itself. The port number is COM2, the baudrate is 115200. When this device is added, it is automatically named "Serial", which is why the commands above are all `Serial.WriteString`.
+
+## Resources
+- For an example E-Prime task with successful BioPac integration, see the NBC lab's [probabilistic selection task](https://github.com/NBCLab/probabilistic-selection-task).
