@@ -23,5 +23,7 @@ End If
 ```
 5. When setting up the experiment, the Serial device must be added to the experiment itself. The port number is COM2, the baudrate is 115200. When this device is added, it is automatically named "Serial", which is why the commands above are all `Serial.WriteString`.
 
+## PsychoPy
+
 ## Resources
 - For an example E-Prime task with successful BioPac integration, see the NBC lab's [probabilistic selection task](https://github.com/NBCLab/probabilistic-selection-task).
