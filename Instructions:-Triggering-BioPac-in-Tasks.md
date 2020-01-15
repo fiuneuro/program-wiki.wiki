@@ -5,20 +5,20 @@ Instructions by Katherine Bottenhorn
 1. To start, we would recommend adding a prompt to the task startup menu toggling BioPac/scanner usage. This way, you can include if statements to prevent serial port calls when testing locally.
 2. At the beginning of the experiment, in the inline script that sets up the output .txt:
 ```
-If c.getAttrib("BioPac") = "Yes", Then
-Serial.WriteString "RR"
+If c.GetAttrib("BioPac") = "Yes" Then
+    Serial.WriteString "RR"
 End If
 ```
 3. Immediately after scanner trigger, in the same inline script that syncs the timing with the scanner timing:
 ```
-If c.getAttrib("BioPac") = "Yes", Then
-Serial.WriteString "FF"
+If c.GetAttrib("BioPac") = "Yes" Then
+    Serial.WriteString "FF"
 End If
 ```
 4. After the task finishes: 
 ```
-If c.getAttrib("BioPac") = "Yes", Then
-Serial.WriteString "00"
+If c.GetAttrib("BioPac") = "Yes" Then
+    Serial.WriteString "00"
 End If
 ```
 5. When setting up the experiment, the Serial device must be added to the experiment itself. The port number is COM2, the baudrate is 115200. When this device is added, it is automatically named "Serial", which is why the commands above are all `Serial.WriteString`.
