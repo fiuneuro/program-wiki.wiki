@@ -10,13 +10,14 @@ Consider a experiment acquiring neuroimaging data over a long period of time. Gi
 Moreover, because the majority of these pipelines have been developed by methodologists and have been evaluated in associated publications (e.g., [Esteban et al., 2017](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0184661); [Craddock et al., 2013](https://www.frontiersin.org/10.3389/conf.fninf.2013.09.00042/event_abstract)), they are likely to be of higher quality and better validated than pipelines developed in-lab (typically based on some in-lab dataset). Using independently-developed pipelines also reduces the ability and incentive of researchers to leverage the [analytic flexibility](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3468892/) inherent to neuroimaging data in order to [p-hack](http://www.stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf) (whether intentionally or not) their pipelines to produce the most appealing results in their data.
 
 # Instructions for building Singularity images for the FIU HPC
-1. SSH onto HPC login 1
+1. SSH onto HPC login 1 (`ssh [username]@hpclogin01.fiu.edu`)
 2. `module load singularity-3`
 3. `singularity build [image name] docker://[docker_user|org]/[container]:[version tag]`
+    - E.g., `singularity build poldracklab_fmriprep_1.5.0rc1.sif docker://poldracklab/fmriprep:1.5.0rc1`
 
 # Instructions for using your Singularity images on the FIU HPC
 1. **Copy your data to `/scratch`.** Your Singularity image can only access `/scratch` and _your_ home directory.
-2. **Write a sub file for your job.**
-    - An [example sub file](https://github.com/FIU-Neuro/department-wiki/blob/master/example-job-files/example-bids-app.sub) for processing data with a BIDS App.
+2. **Write a SLURM job file.**
+    - An [example job file](https://github.com/FIU-Neuro/program-wiki/blob/master/example-job-files/example_slurm_singularity_job.sh) for processing data with a BIDS App.
     - An example sub file for using a Singularity image as an environment. **Not yet figured out, but more information available [here](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_kc_singularity.html).**
-3. **Submit said job.** E.g., `bsub<job_file.sub`.
+3. **Submit said job.** E.g., `sbatch job_file.sh`.
