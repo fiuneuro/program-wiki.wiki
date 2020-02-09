@@ -25,9 +25,9 @@ Moreover, because the majority of these pipelines have been developed by methodo
 3. **Submit said job.** E.g., `sbatch job_file.sh`.
 
 ## Processing many participants with Singularity
-When processing multiple participants at once, it is generally more efficient to submit a separate job for each participant. You can do this by hand (i.e., writing separate, participant-specific jobs and submitting them individually) or write a simple for-loop in a script.
+When processing multiple participants at once, it is generally more efficient to submit a separate job for each participant. You can do this by hand (i.e., writing separate, participant-specific jobs and submitting them individually) or you can write a script that loads in a formattable job template, loops through participants, formats the template into a participant-specific job, and then submits that job for each participant.
 
-However, if you are processing more than a handful, you may wish to limit the number of jobs running at a given time to keep some cores open on your queue for the rest of your lab. This requires a more complicated "wrangler" job, which follows the following logic:
+However, if you are processing more than a handful, you may wish to limit the number of jobs running at a given time to keep some cores open on your queue for the rest of your lab. This requires a more complicated version of the wrangler script, which must now be submitted as a job and which follows the following logic:
 
 0. Have a template job where the subject ID is a formattable string.
 1. In the wrangler job, index participants.
@@ -37,4 +37,6 @@ However, if you are processing more than a handful, you may wish to limit the nu
     2. If the number of jobs is at or above your limit, wait some amount of time before continuing the while loop.
 4. After while loop, load template job, format it with the subject ID, and submit resulting participant-specific job script.
 
-NOTE: If you have a processing pipeline that randomly fails (like fMRIPrep sometimes does), then you may want a more complicated version of the above that will resubmit jobs for failed participants.
+NOTE: Here is an example of a [job wrangler](https://github.com/FIU-Neuro/program-wiki/blob/master/example-job-files/slurm_job_wrangler.py) and a [formattable job script](https://github.com/FIU-Neuro/program-wiki/blob/master/example-job-files/example_slurm_formattable_job.sh).
+
+NOTE: If you have a processing pipeline that randomly fails (like fMRIPrep sometimes does), then you may want a more complicated version of the above that will resubmit jobs for failed participants. This involves checking which specific jobs are currently running (instead of just the number of jobs) and comparing that list to the list of participants *and* an index of completed participants (via a check for some final output file).
