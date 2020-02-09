@@ -23,3 +23,18 @@ Moreover, because the majority of these pipelines have been developed by methodo
     - An [example job file](https://github.com/FIU-Neuro/program-wiki/blob/master/example-job-files/example_slurm_singularity_job.sh) for processing data with a BIDS App.
     - An example sub file for using a Singularity image as an environment. **Not yet figured out, but more information available [here](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_kc_singularity.html).**
 3. **Submit said job.** E.g., `sbatch job_file.sh`.
+
+## Processing many participants with Singularity
+When processing multiple participants at once, it is generally more efficient to submit a separate job for each participant. You can do this by hand (i.e., writing separate, participant-specific jobs and submitting them individually) or write a simple for-loop in a script.
+
+However, if you are processing more than a handful, you may wish to limit the number of jobs running at a given time to keep some cores open on your queue for the rest of your lab. This requires a more complicated "wrangler" job, which follows the following logic:
+
+0. Have a template job where the subject ID is a formattable string.
+1. In the wrangler job, index participants.
+2. Loop through participants.
+3. Within above loop, have while loop with two components:
+    1. Check number of jobs under your username. You can do this by writing out your jobs to a file and then checking the number of rows (e.g., `squeue -u [username] > temp_job_list.txt`).
+    2. If the number of jobs is at or above your limit, wait some amount of time before continuing the while loop.
+4. After while loop, load template job, format it with the subject ID, and submit resulting participant-specific job script.
+
+NOTE: If you have a processing pipeline that randomly fails (like fMRIPrep sometimes does), then you may want a more complicated version of the above that will resubmit jobs for failed participants.
