@@ -1,3 +1,18 @@
+# Preamble: Using BioPac at the FIU CIS
+
+ECG, EDA, and respiration modules are installed at the CIS and BioPac is linked to a computer that is separate from the scanner and stimulus (task) computers.
+You will need to include reference to physiological recording in your IRB and consent forms to use BioPac in your study.
+You will also need to purchase your own supplies in order to use EDA or ECG in your study.
+
+
+## Recommendations for your BioPac profile/procedure
+1. Increase the maximum segment duration from the default (30 min) to the maximum (3 hours).
+2. Automatically label your segments with the date and time of the segment start. This has second-level resolution.
+3. Run one long segment throughout your full scan.
+4. Incorporate code below to send triggers to BioPac from your tasks, so you know when functional scans start and end.
+5. Save the file after the scan, then move it to wherever you'll work on it.
+6. Split the physio data based on the trigger timing (channel 4) and label based on the times (as compared to information from scan dicoms).
+
 # How to trigger BioPac in behavioral tasks in the scanner
 Instructions by Katherine Bottenhorn
 
