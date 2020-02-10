@@ -14,7 +14,7 @@ You will also need to purchase your own supplies in order to use EDA or ECG in y
 6. Split the physio data based on the trigger timing (channel 4) and label based on the times (as compared to information from scan dicoms).
 
 # How to trigger BioPac in behavioral tasks in the scanner
-Instructions by Katherine Bottenhorn
+Instructions by Katherine Bottenhorn and Taylor Salo
 
 ## E-Prime 
 1. To start, we would recommend adding a prompt to the task startup menu toggling BioPac/scanner usage. This way, you can include if statements to prevent serial port calls when testing locally.
