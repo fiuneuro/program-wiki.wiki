@@ -8,6 +8,7 @@ You will also need to purchase your own supplies in order to use EDA or ECG in y
 ## Recommendations for your BioPac profile/procedure
 1. Increase the maximum segment duration from the default (30 min) to the maximum (3 hours).
 2. Automatically label your segments with the date and time of the segment start. This has second-level resolution.
+    - You will need to hit "Escape" right after you start recording, and then **don't hit it again**. This changes the segment name to be the timestamp for when you hit Escape.
 3. Run one long segment throughout your full scan.
 4. Incorporate code below to send triggers to BioPac from your tasks, so you know when functional scans start and end.
 5. Save the file after the scan, then move it to wherever you'll work on it.
