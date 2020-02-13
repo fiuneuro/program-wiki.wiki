@@ -64,8 +64,6 @@ ser.close()
 ```
 6. If you are going to test locally, include a "BioPac" (Yes|No) option in the dialogue box at the beginning of the task and place all of the above lines in separate if statements.
 
-NOTE: We also recommend setting up a project profile in the Acquisition software that names each segment with a timestamp and has the maximum value for timeout (~3 hours instead of the default 30 minutes). This way, you can simply keep BioPac running throughout your scan and can split up the recordings programmatically by comparing the timestamps to those of the imaging data.
-
 ## Resources
 - For an example E-Prime task with successful BioPac integration, see the NBC lab's [probabilistic selection task](https://github.com/NBCLab/probabilistic-selection-task).
 - For an example PsychoPy task with successful BioPac integration, see the NBC lab's [localizer task](https://github.com/NBCLab/localizer-task).
