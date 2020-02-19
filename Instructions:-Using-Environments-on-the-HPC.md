@@ -1,0 +1,1 @@
+Environments serve as a substitute for Singularity when precision and reliability are not important (e.g., for testing code).
