@@ -44,3 +44,12 @@ cat .ssh/id_rsa.pub | ssh [username]@hpclogin02.fiu.edu 'cat >> .ssh/authorized_
 Remember to replace [username] with your username!
 
 Now you should be able to SSH onto the HPC without typing in your password.
+
+## Create an alias for SSHing from your laptop
+
+In your .bash_profile or .bashrc *on your laptop*, add the following:
+
+```
+alias hpc1="ssh [username]@hpclogin01.fiu.edu"
+alias hpc2="ssh [username]@hpclogin02.fiu.edu"
+```
