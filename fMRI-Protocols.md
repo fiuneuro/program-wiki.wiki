@@ -1,5 +1,4 @@
-# fMRI Protocols
-
+Some of the custom protocols available at the CIS are documented [here](https://github.com/FIU-Neuro/FIU-CIS/wiki/MRI-Protocols).
 
 ## Multiband
 Also known as simultaneous multislice. Acquires two or more slices simultaneously in each volume to dramatically reduce TR. 
