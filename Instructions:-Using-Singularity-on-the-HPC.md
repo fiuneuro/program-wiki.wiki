@@ -20,8 +20,11 @@ Moreover, because the majority of these pipelines have been developed by methodo
 1. **Copy your data to `/scratch`.** Your Singularity image can only access `/scratch` and _your_ home directory.
 2. **Write a SLURM job file.**
     - Must use CentOS7 nodes for processing.
-    - An [example job file](https://github.com/FIU-Neuro/program-wiki/blob/master/example-job-files/example_slurm_singularity_job.sh) for processing data with a BIDS App.
-    - An example sub file for using a Singularity image as an environment. **Not yet figured out, but more information available [here](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_kc_singularity.html).**
+    - Consider including the `--cleanenv` argument to keep environmental variables from the host from messing up the variables in the image.
+    - To use the entry-point script (e.g., a BIDS App), use `singularity run`.
+        - An [example job file](https://github.com/FIU-Neuro/program-wiki/blob/master/example-job-files/example_slurm_singularity_job.sh) for processing data with a BIDS App.
+    - To run a script that's not the entry-point (essentially using the image as an environment), use `singularity exec`.
+        - An example sub file for using a Singularity image as an environment. **Not yet figured out, but more information available [here](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_kc_singularity.html).**
 3. **Submit said job.** E.g., `sbatch job_file.sh`.
 
 ## Processing many participants with Singularity
