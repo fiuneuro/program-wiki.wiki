@@ -10,3 +10,8 @@ Welcome to the FIU cognitive neuroscience wiki!
 - [Using environments on the HPC](./Instructions:-Using-environments-on-the-HPC)
 - [Using Singularity on the HPC](./Instructions:-Using-Singularity-on-the-HPC)
 - [Working with SLURM on the HPC](./Instructions:-Working-with-SLURM-on-the-HPC)
+
+## Related resources
+- The FIU-CIS [repository](https://github.com/FIU-Neuro/FIU-CIS) and [wiki](https://github.com/FIU-Neuro/FIU-CIS/wiki)
+    - We use the repository's Project and Issues functionality to request new technology, sequences, and protocols at the CIS.
+    - We use the associated wiki to document technology, sequences, and protocols available at the CIS.
