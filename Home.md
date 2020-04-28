@@ -2,6 +2,7 @@ Welcome to the FIU cognitive neuroscience wiki!
 
 ## Instructions
 
+- [Accessing the HPC](./Instructions:-Accessing-the-HPC)
 - [Setting up your profile files on the HPC](./Instructions:-Setting-up-your-profile-files-on-the-HPC)
 - [Setting up git on the HPC](./Instructions:-Setting-up-git-on-the-HPC)
 - [Conducting a power analysis in Neuropower](./Instructions:-Conducting-a-power-analysis-in-Neuropower)
