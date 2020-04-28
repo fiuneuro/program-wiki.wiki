@@ -1,6 +1,14 @@
 ## Your terminal
 OSX users may have `tcsh` as your shell language by default. Consider changing it to `bash`.
 
+## Allowing HPC access from home
+
+If you aren't on campus, you'll need to use a VPN to allow access. See [here](http://ircc.fiu.edu/guides/) for some useful links to relevant software.
+
+## Accessing the HPC with a visualizer
+
+[https://hpcgui.fiu.edu](https://hpcgui.fiu.edu)
+
 ## Accessing the HPC via the command line
 You can access the HPC through your bash terminal with the following command:
 
