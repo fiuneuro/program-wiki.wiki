@@ -10,9 +10,9 @@ Consider a experiment acquiring neuroimaging data over a long period of time. Gi
 Moreover, because the majority of these pipelines have been developed by methodologists and have been evaluated in associated publications (e.g., [Esteban et al., 2017](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0184661); [Craddock et al., 2013](https://www.frontiersin.org/10.3389/conf.fninf.2013.09.00042/event_abstract)), they are likely to be of higher quality and better validated than pipelines developed in-lab (typically based on some in-lab dataset). Using independently-developed pipelines also reduces the ability and incentive of researchers to leverage the [analytic flexibility](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3468892/) inherent to neuroimaging data in order to [p-hack](http://www.stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf) (whether intentionally or not) their pipelines to produce the most appealing results in their data.
 
 # Instructions for building Singularity images for the FIU HPC
-1. SSH onto HPC login 1 (`ssh [username]@hpclogin01.fiu.edu`)
+1. SSH onto the data transfer node (`ssh [username]@u03.fiu.edu`)
     - Must be a CentOS7 node, because Singularity 3 is only installed for those nodes.
-2. `module load singularity-3`
+2. `module load singularity-3.5.3`
 3. `singularity build [image name] docker://[docker_user|org]/[container]:[version tag]`
     - E.g., `singularity build poldracklab_fmriprep_1.5.0rc1.sif docker://poldracklab/fmriprep:1.5.0rc1`
 
