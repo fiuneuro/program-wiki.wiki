@@ -29,18 +29,15 @@ Moreover, because the majority of these pipelines have been developed by methodo
 3. **Submit said job.** E.g., `sbatch job_file.sh`.
 
 ## Processing many participants with Singularity
-When processing multiple participants at once, it is generally more efficient to submit a separate job for each participant. You can do this by hand (i.e., writing separate, participant-specific jobs and submitting them individually) or you can write a script that loads in a formattable job template, loops through participants, formats the template into a participant-specific job, and then submits that job for each participant.
 
-However, if you are processing more than a handful, you may wish to limit the number of jobs running at a given time to keep some cores open on your queue for the rest of your lab. This requires a more complicated version of the wrangler script, which must now be submitted as a job and which follows the following logic:
+When you are processing many participants, it is generally a good idea to run one job per participant rather than running through each participant sequentially in a single job.
 
-0. Have a template job where the subject ID is a formattable string.
-1. In the wrangler job, index participants.
-2. Loop through participants.
-3. Within above loop, have while loop with two components:
-    1. Check number of jobs under your username. You can do this by writing out your jobs to a file and then checking the number of rows (e.g., `squeue -u [username] > temp_job_list.txt`).
-    2. If the number of jobs is at or above your limit, wait some amount of time before continuing the while loop.
-4. After while loop, load template job, format it with the subject ID, and submit resulting participant-specific job script.
+See this [example job file](https://github.com/fiuneuro/program-wiki/blob/main/example-job-files/slurm_singularity_array.sbatch).
 
-NOTE: Here is an example of a [job wrangler](https://github.com/FIU-Neuro/program-wiki/blob/master/example-job-files/slurm_job_wrangler.py) and a [formattable job script](https://github.com/FIU-Neuro/program-wiki/blob/master/example-job-files/example_slurm_formattable_job.sh).
+To run that job, you will want to use the [`--array`](https://slurm.schedmd.com/job_array.html) option, like so:
 
-NOTE: If you have a processing pipeline that randomly fails (like fMRIPrep sometimes does), then you may want a more complicated version of the above that will resubmit jobs for failed participants. This involves checking which specific jobs are currently running (instead of just the number of jobs) and comparing that list to the list of participants *and* an index of completed participants (via a check for some final output file).
+```bash
+sbatch --array=1-100%5 slurm_singularity_array.sbatch
+```
+
+In the above call, submitting the script to SLURM will create a management job, which will, in turn, start looping through values of 1 to 100 and feed those values into the sbatch script as a variable named `SLURM_ARRAY_TASK_ID`. You can directly access that variable within the sbatch script to specify a given row within a subject list file (e.g., the BIDS participants.tsv) to run your command on just the one subject at a time. The management job will keep only 5 (see the `%5`?) subject-specific jobs running at a time, so you don't block up your lab's queue.
