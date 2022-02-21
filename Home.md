@@ -3,8 +3,7 @@ Welcome to the FIU cognitive neuroscience wiki!
 ## Instructions
 
 - [Accessing the HPC](./Instructions:-Accessing-the-HPC)
-- [Setting up your profile files on the HPC](./Instructions:-Setting-up-your-profile-files-on-the-HPC)
-- [Setting up git on the HPC](./Instructions:-Setting-up-git-on-the-HPC)
+- [Getting set up on the HPC](./Instructions:-Getting-set-up-on-the-HPC)
 - [Conducting a power analysis in Neuropower](./Instructions:-Conducting-a-power-analysis-in-Neuropower)
 - [Triggering BioPac in tasks](./Instructions:-Triggering-BioPac-in-tasks)
 - [Using BioPac in the scanner](./Instructions:-Using-BioPac-in-the-scanner)
