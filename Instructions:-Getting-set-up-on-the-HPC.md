@@ -27,7 +27,7 @@ prompt1="\[\e[1;39m\]\u@\h:\W\$\[\e[0m\]"
 PROMPT_COMMAND='PS1="\[\e[1;33m\]${project_name}\[\e[0;0m\]${prompt1} "'
 ```
 
-## Set up SSH key for your laptop
+## Setting up SSH keys for your local machine
 
 This will allow you to SSH onto the HPC without having to type in your password. (Note: the following instructions are adapted from this resource).
 
