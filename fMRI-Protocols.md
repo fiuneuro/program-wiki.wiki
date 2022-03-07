@@ -7,7 +7,7 @@ Also known as simultaneous multislice. Acquires two or more slices simultaneousl
 
 Remember to ensure that the number of slices divided by the multiband factor is an odd number. See https://osf.io/nxtkv/, but here is a quote from Page 7:
 
-> Generally, if you use MB/SMS with an interleaved acquisition, make sure the number of slicesdivided by the MB/SMS factor equals an odd number (Fig.  6).  For example, 10 slices and SMS= 2 (10/2 = 5) is better than 12 slices and SMS = 2 (12/2 = 6).  If it is an even number, theslice groups can interfere with each other and create artifacts.
+> Generally, if you use MB/SMS with an interleaved acquisition, make sure the number of slices divided by the MB/SMS factor equals an odd number (Fig.  6).  For example, 10 slices and SMS= 2 (10/2 = 5) is better than 12 slices and SMS = 2 (12/2 = 6).  If it is an even number, the slice groups can interfere with each other and create artifacts.
 
 ### Processing Concerns
 
