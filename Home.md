@@ -10,7 +10,6 @@ Welcome to the FIU cognitive neuroscience wiki!
 - [Working with SLURM on the HPC](./Instructions:-Working-with-SLURM-on-the-HPC)
 
 ## Related resources
-- [fiuneuro.github.io](https://fiuneuro.github.io): A centralized site documenting unofficial fiuneuro projects like this wiki.
 - The FIU-CIS [repository](https://github.com/fiuneuro/FIU-CIS) and [wiki](https://github.com/fiuneuro/FIU-CIS/wiki)
     - We use the repository's Project and Issues functionality to request new technology, sequences, and protocols at the CIS.
     - We use the associated wiki to document technology, sequences, and protocols available at the CIS.
